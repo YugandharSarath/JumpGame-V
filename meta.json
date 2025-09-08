@@ -1,0 +1,56 @@
+{
+  "title": "Jump Game V",
+  "difficulty": "Hard",
+  "duration": "45-60 min",
+  "topics": [
+    "Dynamic Programming",
+    "Depth-First Search (DFS)",
+    "Memoization",
+    "Graph Theory",
+    "Array",
+    "Recursion"
+  ],
+  "companies": [
+    "Google",
+    "Facebook",
+    "Amazon",
+    "Microsoft",
+    "Apple",
+    "ByteDance",
+    "Adobe"
+  ],
+  "tags": [
+    "dp",
+    "dfs",
+    "memoization",
+    "graph",
+    "array",
+    "hard",
+    "recursion",
+    "optimization",
+    "path-finding",
+    "jump-game",
+    "leetcode-1340",
+    "longest-path"
+  ],
+  "leetcode_id": 1340,
+  "category": "Dynamic Programming",
+  "subcategory": "Path Problems",
+  "similar_problems": [
+    "Jump Game",
+    "Jump Game II", 
+    "Jump Game III",
+    "Jump Game IV",
+    "Longest Increasing Path in a Matrix"
+  ],
+  "key_concepts": [
+    "Memoized DFS",
+    "Constraint validation",
+    "Bidirectional search",
+    "Path optimization"
+  ],
+  "complexity": {
+    "time": "O(n² × d)",
+    "space": "O(n)"
+  }
+}

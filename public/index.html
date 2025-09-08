@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jump Game V</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .difficulty {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .input-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid #e9ecef;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(0);
+        }
+
+        .result-section {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            color: white;
+            text-align: center;
+        }
+
+        .result-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .result-explanation {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .visualization {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid #e9ecef;
+        }
+
+        .viz-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .array-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 8px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            min-height: 150px;
+        }
+
+        .array-element {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 50px;
+        }
+
+        .element-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 4px;
+            border-radius: 8px 8px 0 0;
+            font-weight: 600;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .element-index {
+            background: #2c3e50;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 0 0 8px 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .path-element {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%) !important;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(17, 153, 142, 0.3);
+        }
+
+        .examples {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        .examples-title {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .example {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .example-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .example-input, .example-output {
+            font-family: 'Courier New', monospace;
+            background: #f1f3f4;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+
+        .error {
+            background: #ffe6e6;
+            color: #d63384;
+            border: 2px solid #f5c6cb;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+
+            .title {
+                font-size: 2rem;
+            }
+
+            .array-container {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+
+            .array-element {
+                min-width: 40px;
+            }
+
+            .element-bar {
+                min-height: 30px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo } = React;
+
+        const jumpGameV = (arr, d) => {
+            const n = arr.length;
+            const memo = new Array(n).fill(-1);
+
+            const dfs = (i) => {
+                if (memo[i] !== -1) {
+                    return memo[i];
+                }
+
+                let maxJumps = 1;
+
+                for (let j = i + 1; j <= Math.min(i + d, n - 1); j++) {
+                    if (arr[j] >= arr[i]) break;
+                    let valid = true;
+                    for (let k = i + 1; k < j; k++) {
+                        if (arr[k] >= arr[i]) {
+                            valid = false;
+                            break;
+                        }
+                    }
+                    if (valid) {
+                        maxJumps = Math.max(maxJumps, 1 + dfs(j));
+                    }
+                }
+
+                for (let j = i - 1; j >= Math.max(i - d, 0); j--) {
+                    if (arr[j] >= arr[i]) break;
+                    let valid = true;
+                    for (let k = i - 1; k > j; k--) {
+                        if (arr[k] >= arr[i]) {
+                            valid = false;
+                            break;
+                        }
+                    }
+                    if (valid) {
+                        maxJumps = Math.max(maxJumps, 1 + dfs(j));
+                    }
+                }
+
+                memo[i] = maxJumps;
+                return maxJumps;
+            };
+
+            let result = 1;
+            for (let i = 0; i < n; i++) {
+                result = Math.max(result, dfs(i));
+            }
+
+            return result;
+        };
+
+        const findOptimalPath = (arr, d) => {
+            const n = arr.length;
+            const memo = new Array(n).fill(-1);
+            const paths = new Array(n).fill(null);
+
+            const dfs = (i) => {
+                if (memo[i] !== -1) {
+                    return { count: memo[i], path: paths[i] };
+                }
+
+                let maxJumps = 1;
+                let bestPath = [i];
+
+                for (let j = i + 1; j <= Math.min(i + d, n - 1); j++) {
+                    if (arr[j] >= arr[i]) break;
+                    let valid = true;
+                    for (let k = i + 1; k < j; k++) {
+                        if (arr[k] >= arr[i]) {
+                            valid = false;
+                            break;
+                        }
+                    }
+                    if (valid) {
+                        const result = dfs(j);
+                        if (1 + result.count > maxJumps) {
+                            maxJumps = 1 + result.count;
+                            bestPath = [i, ...result.path];
+                        }
+                    }
+                }
+
+                for (let j = i - 1; j >= Math.max(i - d, 0); j--) {
+                    if (arr[j] >= arr[i]) break;
+                    let valid = true;
+                    for (let k = i - 1; k > j; k--) {
+                        if (arr[k] >= arr[i]) {
+                            valid = false;
+                            break;
+                        }
+                    }
+                    if (valid) {
+                        const result = dfs(j);
+                        if (1 + result.count > maxJumps) {
+                            maxJumps = 1 + result.count;
+                            bestPath = [i, ...result.path];
+                        }
+                    }
+                }
+
+                memo[i] = maxJumps;
+                paths[i] = bestPath;
+                return { count: maxJumps, path: bestPath };
+            };
+
+            let bestOverall = { count: 1, path: [0] };
+            for (let i = 0; i < n; i++) {
+                const result = dfs(i);
+                if (result.count > bestOverall.count) {
+                    bestOverall = result;
+                }
+            }
+
+            return bestOverall.path;
+        };
+
+        const JumpGameV = () => {
+            const [arrayInput, setArrayInput] = useState('[6,4,14,6,8,13,9,7,10,6,12]');
+            const [dInput, setDInput] = useState('2');
+            const [result, setResult] = useState(null);
+            const [error, setError] = useState('');
+            const [optimalPath, setOptimalPath] = useState([]);
+
+            const parseArray = (input) => {
+                try {
+
+                    const cleaned = input.replace(/[\[\]]/g, '').trim();
+                    if (!cleaned) return [];
+
+                    const numbers = cleaned.split(',').map(x => {
+                        const num = parseInt(x.trim());
+                        if (isNaN(num)) throw new Error('Invalid number');
+                        return num;
+                    });
+
+                    return numbers;
+                } catch (e) {
+                    throw new Error('Invalid array format. Use format: [1,2,3,4]');
+                }
+            };
+
+            const calculateResult = () => {
+                try {
+                    setError('');
+
+                    const arr = parseArray(arrayInput);
+                    const d = parseInt(dInput);
+
+                    if (arr.length === 0) {
+                        throw new Error('Array cannot be empty');
+                    }
+
+                    if (arr.length > 1000) {
+                        throw new Error('Array length must be ≤ 1000');
+                    }
+
+                    if (arr.some(x => x < 1 || x > 100000)) {
+                        throw new Error('Array elements must be between 1 and 100000');
+                    }
+
+                    if (isNaN(d) || d < 1 || d > arr.length) {
+                        throw new Error('d must be between 1 and array length');
+                    }
+
+                    const maxJumps = jumpGameV(arr, d);
+                    const path = findOptimalPath(arr, d);
+
+                    setResult(maxJumps);
+                    setOptimalPath(path);
+
+                } catch (err) {
+                    setError(err.message);
+                    setResult(null);
+                    setOptimalPath([]);
+                }
+            };
+
+            const examples = [
+                {
+                    title: "Example 1",
+                    input: "arr = [6,4,14,6,8,13,9,7,10,6,12], d = 2",
+                    output: "4",
+                    explanation: "Start at index 10: 10 → 8 → 6 → 7"
+                },
+                {
+                    title: "Example 2", 
+                    input: "arr = [3,3,3,3,3], d = 3",
+                    output: "1",
+                    explanation: "Cannot jump anywhere due to equal heights"
+                },
+                {
+                    title: "Example 3",
+                    input: "arr = [7,6,5,4,3,2,1], d = 1", 
+                    output: "7",
+                    explanation: "Start at index 0, visit all indices"
+                }
+            ];
+
+            const currentArray = useMemo(() => {
+                try {
+                    return parseArray(arrayInput);
+                } catch {
+                    return [];
+                }
+            }, [arrayInput]);
+
+            return (
+                <div className="container">
+                    <div className="header">
+                        <h1 className="title">Jump Game V</h1>
+                        <p className="description">
+                            Find the maximum number of indices you can visit by jumping between elements,
+                            where you can only jump to lower heights within distance d.
+                        </p>
+                    </div>
+
+                    <div className="input-section">
+                        <div className="input-group">
+                            <label className="input-label" htmlFor="array-input">
+                                Array (comma-separated, e.g., [6,4,14,6,8,13,9,7,10,6,12]):
+                            </label>
+                            <input
+                                id="array-input"
+                                data-testid="array-input"
+                                type="text"
+                                className={`input-field ${error && error.includes('array') ? 'error' : ''}`}
+                                value={arrayInput}
+                                onChange={(e) => setArrayInput(e.target.value)}
+                                placeholder="[6,4,14,6,8,13,9,7,10,6,12]"
+                            />
+                        </div>
+
+                        <div className="input-group">
+                            <label className="input-label" htmlFor="d-input">
+                                Maximum Jump Distance (d):
+                            </label>
+                            <input
+                                id="d-input"
+                                data-testid="d-input"
+                                type="number"
+                                className={`input-field ${error && error.includes('d') ? 'error' : ''}`}
+                                value={dInput}
+                                onChange={(e) => setDInput(e.target.value)}
+                                placeholder="2"
+                                min="1"
+                            />
+                        </div>
+
+                        <button
+                            data-testid="calculate-button"
+                            className="calculate-btn"
+                            onClick={calculateResult}
+                        >
+                            Calculate Maximum Jumps
+                        </button>
+
+                        {error && (
+                            <div data-testid="error-message" style={{
+                                marginTop: '15px',
+                                padding: '12px',
+                                backgroundColor: '#ffe6e6',
+                                color: '#d63384',
+                                borderRadius: '8px',
+                                border: '1px solid #f5c6cb'
+                            }}>
+                                {error}
+                            </div>
+                        )}
+                    </div>
+
+                    {result !== null && (
+                        <div className="result-section">
+                            <div className="result-title">Maximum Indices You Can Visit</div>
+                            <div data-testid="result-value" className="result-value">{result}</div>
+                            <div className="result-explanation">
+                                {optimalPath.length > 0 && (
+                                    `Optimal path: ${optimalPath.join(' → ')}`
+                                )}
+                            </div>
+                        </div>
+                    )}
+
+                    {currentArray.length > 0 && currentArray.length <= 20 && (
+                        <div className="visualization">
+                            <div className="viz-title">Array Visualization</div>
+                            <div className="array-container">
+                                {currentArray.map((value, index) => (
+                                    <div key={index} className="array-element">
+                                        <div 
+                                            className={`element-bar ${optimalPath.includes(index) ? 'path-element' : ''}`}
+                                            style={{ height: `${20 + (value / Math.max(...currentArray)) * 80}px` }}
+                                        >
+                                            {value}
+                                        </div>
+                                        <div className="element-index">{index}</div>
+                                    </div>
+                                ))}
+                            </div>
+                            {optimalPath.length > 0 && (
+                                <div style={{ textAlign: 'center', marginTop: '15px', color: '#2c3e50' }}>
+                                    <strong>Green elements show the optimal path</strong>
+                                </div>
+                            )}
+                        </div>
+                    )}
+
+                    <div className="examples">
+                        <div className="examples-title">Examples</div>
+                        {examples.map((example, index) => (
+                            <div key={index} className="example">
+                                <div className="example-title">{example.title}</div>
+                                <div className="example-input"><strong>Input:</strong> {example.input}</div>
+                                <div className="example-output"><strong>Output:</strong> {example.output}</div>
+                                <div style={{ marginTop: '8px', color: '#666' }}>
+                                    <strong>Explanation:</strong> {example.explanation}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        };
+
+        const App = () => {
+            return <JumpGameV />;
+        };
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
